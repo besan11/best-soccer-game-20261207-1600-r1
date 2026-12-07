@@ -3,7 +3,7 @@
 // dossier screenshots. Play the live game with no query string.
 
 import { CAMERA_TUNING, TEAMS } from './config.js';
-import { makeCamera, lookAt } from './vec3.js';
+import { makeCamera, lookAt, updateBasis } from './vec3.js';
 import { createRenderer, renderFrame } from './render.js';
 import { makeWorld, updateMatch } from './match.js';
 import { makeInput, attachInput } from './input.js';
@@ -68,6 +68,14 @@ function pickPose(dt) {
 
 function drawWorld() {
   applyToLens(camState, lens);
+  // Goal screen shake: jitter the lens while the celebration runs.
+  const shake = world.match.shake;
+  if (shake > 0.01) {
+    lens.pos.x += (Math.random() - 0.5) * 0.7 * shake;
+    lens.pos.y += (Math.random() - 0.5) * 0.5 * shake;
+    lens.pos.z += (Math.random() - 0.5) * 0.7 * shake;
+    updateBasis(lens);
+  }
   renderFrame(renderer, {
     lens,
     teams: world.teams,

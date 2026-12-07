@@ -51,5 +51,13 @@ export function updateCamera(state, pose, dt) {
 }
 
 export function applyToLens(state, lens) {
-  lookAt(lens, state.pos, state.target);
+  // Copy, never alias: drawWorld may jitter the lens (screen shake)
+  // without moving the smoothed camera state.
+  lens.pos.x = state.pos.x;
+  lens.pos.y = state.pos.y;
+  lens.pos.z = state.pos.z;
+  lens.target.x = state.target.x;
+  lens.target.y = state.target.y;
+  lens.target.z = state.target.z;
+  lookAt(lens, lens.pos, lens.target);
 }

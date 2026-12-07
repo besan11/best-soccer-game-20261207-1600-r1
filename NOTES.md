@@ -23,7 +23,8 @@ behind the controlled player and looks toward the ball and the goal.
    stamina-gated sprinting, AI support runs and keeper dives.
 3. Feel and polish — shots rise and bend with spin, the ball leaves a
    motion streak, the crowd jumps and confetti falls on a goal, the
-   whistle and crowd are synthesised WebAudio.
+   frame shudders (screen shake) as the crowd erupts, the whistle and
+   crowd are synthesised WebAudio.
 4. Look and originality — original teams (Valley Foxes / Harbour Rovers),
    original stadium, striped pitch, ad boards, floodlit sky. No real
    club, player or commercial game is named or drawn.

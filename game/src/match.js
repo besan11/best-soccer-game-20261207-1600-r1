@@ -48,6 +48,7 @@ export function makeMatch() {
     muteCd: 0,
     paused: false,
     crowdExcite: 0,
+    shake: 0, // screen shake (0..1), set on a goal, decays each frame
     particles: [],
     banner: null,
     bannerSub: null,
@@ -295,6 +296,7 @@ export function updateMatch(world, input, audio, lens, dt) {
   match.muteCd = Math.max(0, match.muteCd - dt);
   stepParticles(match, dt);
   match.crowdExcite = Math.max(0, match.crowdExcite - dt * 0.22);
+  match.shake = Math.max(0, match.shake - dt * 1.4);
 
   // Global keys: pause + mute work in every state.
   if (input.keys.has('p') && match.pauseCd <= 0 && match.state !== 'title') {
@@ -444,6 +446,7 @@ export function updateMatch(world, input, audio, lens, dt) {
     match.state = 'goal';
     match.timer = MATCH.goalCelebrateSec;
     match.crowdExcite = 1;
+    match.shake = 1; // the frame shudders as the crowd erupts
     match.banner = 'GOAL!';
     match.bannerSub =
       scorer === 0 ? 'Valley Foxes find the net!' : 'Harbour Rovers strike back!';
